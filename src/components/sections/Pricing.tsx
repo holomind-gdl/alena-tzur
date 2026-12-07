@@ -3,9 +3,14 @@
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PriceCard from "@/components/ui/PriceCard";
-import { pricing } from "@/lib/data";
+import { pricing as pricingFallback } from "@/lib/data";
+import type { PricingPlan } from "@/lib/types";
 
-export default function Pricing() {
+export default function Pricing({
+  pricing = pricingFallback,
+}: {
+  pricing?: PricingPlan[];
+}) {
 
   return (
     <Section id="pricing">

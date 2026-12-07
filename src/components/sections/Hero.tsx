@@ -3,12 +3,13 @@
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { course } from "@/lib/data";
+import { course as courseFallback } from "@/lib/data";
+import type { Course } from "@/lib/types";
 import StatBadge from "@/components/ui/StatBadge";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { ANIMATION } from "@/lib/constants";
 
-export default function Hero() {
+export default function Hero({ course = courseFallback }: { course?: Course }) {
   const isMobile = useIsMobile();
   const anim = (delay: number) => ({
     initial: isMobile ? { opacity: 0 } : { opacity: 0, y: 24 },
@@ -41,7 +42,7 @@ export default function Hero() {
               {...anim(0.1)}
               className="font-serif text-[clamp(1.875rem,8vw,3rem)] sm:text-6xl lg:text-7xl font-bold text-text-primary mb-6 leading-[1.05] text-balance"
             >
-              {course.name}
+              {course.headline ?? course.name}
             </motion.h1>
 
             <motion.p {...anim(0.2)} className="text-lg lg:text-xl text-text-secondary leading-relaxed mb-10">

@@ -4,10 +4,15 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { navLinks } from "@/lib/data";
+import { navLinks as navLinksFallback } from "@/lib/data";
+import type { NavLink } from "@/lib/types";
 import { NAVBAR } from "@/lib/constants";
 
-export default function Navbar() {
+export default function Navbar({
+  navLinks = navLinksFallback,
+}: {
+  navLinks?: NavLink[];
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -18,6 +23,7 @@ export default function Navbar() {
   }, []);
 
   const scrollToSection = (href: string) => {
+    if (!href.startsWith("#")) return;
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });

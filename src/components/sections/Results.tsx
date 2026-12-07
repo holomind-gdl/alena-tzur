@@ -1,9 +1,14 @@
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { results } from "@/lib/data";
+import { results as resultsFallback } from "@/lib/data";
+import type { StudentResult } from "@/lib/types";
 import { ANIMATION } from "@/lib/constants";
 
-export default function Results() {
+export default function Results({
+  results = resultsFallback,
+}: {
+  results?: StudentResult[];
+}) {
   return (
     <Section id="results" className="bg-surface/40">
       <SectionHeader

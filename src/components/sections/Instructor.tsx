@@ -1,14 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Section from "@/components/ui/Section";
 import { CheckCircle2, X } from "lucide-react";
-import { instructor } from "@/lib/data";
+import { instructor as instructorFallback } from "@/lib/data";
+import type { Instructor } from "@/lib/types";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 
 const instructorImage = "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-10-15%20at%2011.40.43-jZD4sh5bh0Se1u9w0Wr9U78tRQbP63.png";
 
-export default function Instructor() {
+export default function Instructor({
+  instructor = instructorFallback,
+}: {
+  instructor?: Instructor;
+}) {
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   useEffect(() => {
@@ -132,11 +138,15 @@ export default function Instructor() {
           >
             <X className="h-6 w-6" />
           </button>
-          <img
-            src={instructorImage}
-            alt="Преподаватель выполняет уходовую процедуру для лица"
-            className="max-h-[calc(100vh-2rem)] max-w-full object-contain"
-          />
+          <div className="relative h-[calc(100vh-2rem)] w-full max-w-5xl">
+            <Image
+              src={instructorImage}
+              alt="Преподаватель выполняет уходовую процедуру для лица"
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
         </div>
       )}
     </Section>

@@ -1,6 +1,7 @@
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { modules } from "@/lib/data";
+import { modules as modulesFallback } from "@/lib/data";
+import type { CourseModule } from "@/lib/types";
 import { ANIMATION } from "@/lib/constants";
 
 const ACCENT_COLOR_CLASSES = [
@@ -21,7 +22,11 @@ const ACCENT_TEXT_CLASSES = [
   "text-fresh-sky-blue-300",
 ];
 
-export default function Modules() {
+export default function Modules({
+  modules = modulesFallback,
+}: {
+  modules?: CourseModule[];
+}) {
   return (
     <Section id="modules" className="bg-surface/40">
       <SectionHeader

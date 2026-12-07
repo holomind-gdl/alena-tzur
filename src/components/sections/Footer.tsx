@@ -1,8 +1,17 @@
 import { Mail, Phone, MapPin } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { brand, email, phone, location } from "@/lib/data";
+import { brand as brandFallback, email as emailFallback, phone as phoneFallback, location as locationFallback } from "@/lib/data";
+import type { SiteSettings } from "@/lib/types";
 
-export default function Footer() {
+export default function Footer({
+  siteSettings,
+}: {
+  siteSettings?: SiteSettings;
+}) {
+  const brand = siteSettings?.brand ?? brandFallback;
+  const email = siteSettings?.email ?? emailFallback;
+  const phone = siteSettings?.phone ?? phoneFallback;
+  const location = siteSettings?.location ?? locationFallback;
   return (
     <footer className="bg-surface-elevated border-t border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
@@ -29,10 +38,10 @@ export default function Footer() {
             <p className="text-sm font-semibold text-text-primary mb-4">Курс</p>
             <ul className="space-y-3">
               {[
-                { label: "Программа", href: "#modules" },
-                { label: "Уроки", href: "#curriculum" },
-                { label: "Цены", href: "#pricing" },
-                { label: "FAQ", href: "#faq" },
+                { label: "Программа", href: "/#modules" },
+                { label: "Уроки", href: "/#curriculum" },
+                { label: "Цены", href: "/#pricing" },
+                { label: "FAQ", href: "/#faq" },
               ].map((link) => (
                 <li key={link.label}>
                   <a
@@ -50,10 +59,10 @@ export default function Footer() {
             <p className="text-sm font-semibold text-text-primary mb-4">О нас</p>
             <ul className="space-y-3">
               {[
-                { label: "Преподаватель", href: "#instructor" },
-                { label: "Результаты", href: "#results" },
-                { label: "Отзывы", href: "#results" },
-                { label: "Контакты", href: "#contact" },
+                { label: "Преподаватель", href: "/#instructor" },
+                { label: "Результаты", href: "/#results" },
+                { label: "Отзывы", href: "/#results" },
+                { label: "Контакты", href: "/#contact" },
               ].map((link) => (
                 <li key={link.label}>
                   <a

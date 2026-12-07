@@ -3,9 +3,15 @@
 import { useState } from "react";
 import { Send, Check, Phone, Mail, CheckCircle2, AlertCircle } from "lucide-react";
 import Section from "@/components/ui/Section";
-import { email, phone } from "@/lib/data";
+import { email as emailFallback, phone as phoneFallback } from "@/lib/data";
 
-export default function Contact() {
+export default function Contact({
+  email = emailFallback,
+  phone = phoneFallback,
+}: {
+  email?: string;
+  phone?: string;
+}) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });

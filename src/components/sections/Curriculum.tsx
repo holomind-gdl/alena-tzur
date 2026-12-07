@@ -2,10 +2,15 @@
 
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { modules } from "@/lib/data";
+import { modules as modulesFallback } from "@/lib/data";
+import type { CourseModule } from "@/lib/types";
 import { useState } from "react";
 
-export default function Curriculum() {
+export default function Curriculum({
+  modules = modulesFallback,
+}: {
+  modules?: CourseModule[];
+}) {
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
 
   const toggle = (id: number) => {

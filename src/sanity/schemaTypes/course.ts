@@ -12,6 +12,12 @@ export const course = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'headline',
+      title: 'Заголовок на главной (Hero)',
+      description: 'Крупный заголовок первого экрана. Если не заполнен, используется название курса.',
+      type: 'string',
+    }),
+    defineField({
       name: 'subtitle',
       title: 'Подзаголовок',
       type: 'string',

@@ -61,7 +61,6 @@ export default function Footer({
               {[
                 { label: "Преподаватель", href: "/#instructor" },
                 { label: "Результаты", href: "/#results" },
-                { label: "Отзывы", href: "/#results" },
                 { label: "Контакты", href: "/#contact" },
               ].map((link) => (
                 <li key={link.label}>

@@ -108,9 +108,9 @@ export default function Hero({ course = courseFallback }: { course?: Course }) {
                 sizes="(max-width: 1023px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 via-black/25 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
-                <p className="font-serif text-xl font-semibold">Практика косметологии</p>
-                <p className="mt-1 text-xs text-white/90">
+              <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent p-5 pt-20 text-white sm:p-7 sm:pt-24">
+                <p className="font-serif text-xl font-semibold [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]">Практика косметологии</p>
+                <p className="mt-1 text-xs text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.6)]">
                   Иллюстративное фото ·{" "}
                   <a
                     href="https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU"

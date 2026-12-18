@@ -55,6 +55,27 @@ export interface PricingPlan {
   popular?: boolean;
 }
 
+export interface HotStoneBenefit {
+  icon: "relax" | "circulation" | "lifting";
+  title: string;
+  text: string;
+}
+
+export interface HotStoneCourse {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  intro: string[];
+  program: string[];
+  audience: string;
+  benefits: HotStoneBenefit[];
+  price: string;
+  priceLabel: string;
+  note: string;
+  cta: string;
+  footer: string;
+}
+
 export interface FaqItem {
   question: string;
   answer: string;

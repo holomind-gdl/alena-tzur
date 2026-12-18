@@ -5,6 +5,7 @@ export { default as Curriculum } from "./Curriculum";
 export { default as Instructor } from "./Instructor";
 export { default as Results } from "./Results";
 export { default as Pricing } from "./Pricing";
+export { default as HotStone } from "./HotStone";
 export { default as FAQ } from "./FAQ";
 export { default as Contact } from "./Contact";
 export { default as Footer } from "./Footer";

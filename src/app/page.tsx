@@ -6,6 +6,7 @@ import {
   Instructor,
   Results,
   Pricing,
+  HotStone,
   FAQ,
   Contact,
   Footer,
@@ -57,6 +58,7 @@ export default async function Home() {
         <ErrorBoundary>
           <Pricing pricing={pricing} />
         </ErrorBoundary>
+        <HotStone />
         <ErrorBoundary>
           <FAQ faq={faq} />
         </ErrorBoundary>

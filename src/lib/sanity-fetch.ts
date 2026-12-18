@@ -5,7 +5,6 @@ import {
   instructorQuery,
   modulesQuery,
   pricingQuery,
-  resultsQuery,
   siteSettingsQuery,
 } from '@/sanity/queries'
 import {
@@ -19,7 +18,6 @@ import {
   phone,
   location,
   pricing as pricingFallback,
-  results as resultsFallback,
 } from '@/lib/data'
 import type {
   Course,
@@ -30,7 +28,6 @@ import type {
   PricingPlan,
   SiteSettings,
   Stat,
-  StudentResult,
 } from '@/lib/types'
 
 type RawDoc = Record<string, unknown>
@@ -155,25 +152,6 @@ function normalizeInstructor(data: unknown): Instructor | null {
   }
 }
 
-function normalizeResults(data: unknown): StudentResult[] | null {
-  if (!Array.isArray(data)) return null
-  const results = sortByIdNumber(data)
-    .map((doc, index) => {
-      const fallback = resultsFallback[index]
-      const name = asString(doc.name) ?? fallback?.name
-      if (!name) return null
-      return {
-        name,
-        before: asString(doc.before) ?? fallback?.before ?? '',
-        after: asString(doc.after) ?? fallback?.after ?? '',
-        timeline: asString(doc.timeline) ?? fallback?.timeline ?? '',
-        quote: asString(doc.quote) ?? fallback?.quote ?? '',
-      } satisfies StudentResult
-    })
-    .filter((item): item is StudentResult => item !== null)
-  return results.length > 0 ? results : null
-}
-
 const PRICING_ORDER: Record<string, number> = {
   'pricing-basic': 1,
   'pricing-pro': 2,
@@ -273,10 +251,6 @@ export function getInstructor() {
     instructorFallback,
     normalizeInstructor
   )
-}
-
-export function getResults() {
-  return fetchOrFallback(resultsQuery, resultsFallback, normalizeResults)
 }
 
 export function getPricing() {

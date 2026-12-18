@@ -36,14 +36,6 @@ export interface Instructor {
   image?: ImageWithAlt | null;
 }
 
-export interface StudentResult {
-  name: string;
-  before: string;
-  after: string;
-  timeline: string;
-  quote: string;
-}
-
 export interface PricingPlan {
   id: string;
   name: string;

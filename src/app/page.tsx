@@ -4,7 +4,6 @@ import {
   Modules,
   Curriculum,
   Instructor,
-  Results,
   Pricing,
   HotStone,
   FAQ,
@@ -18,20 +17,18 @@ import {
   getInstructor,
   getModules,
   getPricing,
-  getResults,
   getSiteSettings,
 } from "@/lib/sanity-fetch";
 
 export const revalidate = 60;
 
 export default async function Home() {
-  const [siteSettings, course, modules, instructor, results, pricing, faq] =
+  const [siteSettings, course, modules, instructor, pricing, faq] =
     await Promise.all([
       getSiteSettings(),
       getCourse(),
       getModules(),
       getInstructor(),
-      getResults(),
       getPricing(),
       getFAQ(),
     ]);
@@ -51,9 +48,6 @@ export default async function Home() {
         </ErrorBoundary>
         <ErrorBoundary>
           <Instructor instructor={instructor} />
-        </ErrorBoundary>
-        <ErrorBoundary>
-          <Results results={results} />
         </ErrorBoundary>
         <ErrorBoundary>
           <Pricing pricing={pricing} />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Check, Phone, Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { Send, Check, Phone, Mail, AlertCircle } from "lucide-react";
 import Section from "@/components/ui/Section";
 import { email as emailFallback, phone as phoneFallback } from "@/lib/data";
 
@@ -71,21 +71,6 @@ export default function Contact({
           <p className="text-lg text-text-secondary leading-relaxed mb-10">
             Оставьте заявку — мы свяжемся в течение 2 рабочих дней. Бесплатная консультация по программе и условиям.
           </p>
-
-          {/* Benefits */}
-          <ul className="space-y-4 mb-10">
-            {[
-              "Бесплатный звонок с разбором вашей ситуации",
-              "Индивидуальный план обучения",
-              "Помощь с трудоустройством после курса",
-              "14 дней на возврат средств без вопросов",
-            ].map((benefit) => (
-              <li key={benefit} className="flex items-center gap-3 text-text-primary">
-                <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
-                <span className="text-sm font-medium">{benefit}</span>
-              </li>
-            ))}
-          </ul>
 
           {/* Contact info */}
           <div className="space-y-3 pt-8 border-t border-border">

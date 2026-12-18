@@ -8,8 +8,6 @@ export const modulesQuery = defineQuery(`*[_type == "module"] | order(_id asc)`)
 
 export const instructorQuery = defineQuery(`*[_type == "instructor"][0]`)
 
-export const resultsQuery = defineQuery(`*[_type == "result"] | order(_id asc)`)
-
 export const pricingQuery = defineQuery(`*[_type == "pricingPlan"] | order(_id asc)`)
 
 export const faqQuery = defineQuery(`*[_type == "faq"] | order(_id asc)`)

@@ -5,6 +5,8 @@ import { Send, Check, Phone, Mail, CheckCircle2, AlertCircle } from "lucide-reac
 import Section from "@/components/ui/Section";
 import { email as emailFallback, phone as phoneFallback } from "@/lib/data";
 
+type RequestTopic = "course" | "other";
+
 export default function Contact({
   email = emailFallback,
   phone = phoneFallback,
@@ -14,18 +16,30 @@ export default function Contact({
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
+  const [topic, setTopic] = useState<RequestTopic>("course");
+  const [customMessage, setCustomMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("loading");
     setErrorMessage("");
+
+    if (topic === "other" && !customMessage.trim()) {
+      setStatus("error");
+      setErrorMessage("Опишите, пожалуйста, ваш вопрос");
+      return;
+    }
+
+    setStatus("loading");
+
+    const message =
+      topic === "course" ? "Хочу записаться на курс" : customMessage.trim();
 
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, message }),
       });
 
       const data = await response.json();
@@ -35,7 +49,9 @@ export default function Contact({
       }
 
       setStatus("success");
-      setFormData({ name: "", email: "", phone: "", message: "" });
+      setFormData({ name: "", email: "", phone: "" });
+      setTopic("course");
+      setCustomMessage("");
     } catch (err) {
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : "Неизвестная ошибка");
@@ -146,16 +162,62 @@ export default function Contact({
                   />
                 </div>
 
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-text-primary mb-2">Расскажите о себе</label>
-                  <textarea
-                    id="message" name="message" rows={4}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Хочу записаться на курс..."
-                    className="input-base resize-none"
-                  />
-                </div>
+                <fieldset>
+                  <legend className="block text-sm font-medium text-text-primary mb-2">Тема обращения</legend>
+                  <div className="space-y-2.5">
+                    {([
+                      { value: "course", label: "Хочу записаться на курс" },
+                      { value: "other", label: "Другое" },
+                    ] as const).map((option) => {
+                      const checked = topic === option.value;
+                      return (
+                        <label
+                          key={option.value}
+                          className={`flex cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 transition-colors ${
+                            checked
+                              ? "border-primary bg-primary/10"
+                              : "border-border bg-surface-elevated hover:border-primary/50"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="topic"
+                            value={option.value}
+                            checked={checked}
+                            onChange={() => setTopic(option.value)}
+                            className="peer sr-only"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 bg-background transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-focus peer-focus-visible:ring-offset-2 ${
+                              checked ? "border-primary" : "border-text-secondary/40"
+                            }`}
+                          >
+                            {checked && <span className="h-2.5 w-2.5 rounded-full bg-primary" />}
+                          </span>
+                          <span className="text-sm text-text-primary">{option.label}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                {topic === "other" && (
+                  <div>
+                    <label htmlFor="customMessage" className="block text-sm font-medium text-text-primary mb-2">Опишите ваш вопрос</label>
+                    <textarea
+                      id="customMessage" name="customMessage" rows={3}
+                      maxLength={200}
+                      value={customMessage}
+                      onChange={(e) => setCustomMessage(e.target.value)}
+                      placeholder="Напишите ваш вопрос..."
+                      className="input-base resize-none"
+                    />
+                    <p className="mt-1.5 text-right text-xs text-text-secondary">
+                      {customMessage.length} / 200
+                    </p>
+                  </div>
+                )}
 
                 <button
                   type="submit"

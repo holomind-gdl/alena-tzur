@@ -91,10 +91,10 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // Валидация сообщения (если заполнено - не более 2000 символов)
-    if (message && message.length > 2000) {
+    // Валидация сообщения (если заполнено - не более 200 символов)
+    if (message && message.length > 200) {
       return NextResponse.json(
-        { error: "Сообщение слишком длинное (максимум 2000 символов)" },
+        { error: "Сообщение слишком длинное (максимум 200 символов)" },
         { status: 400 }
       );
     }

@@ -4,6 +4,7 @@ import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { modules as modulesFallback } from "@/lib/data";
 import type { CourseModule } from "@/lib/types";
+import { plural } from "@/lib/plural";
 import { useState } from "react";
 
 export default function Curriculum({
@@ -37,7 +38,7 @@ export default function Curriculum({
           return (
             <div
               key={module.id}
-              className="rounded-xl bg-surface border border-border overflow-hidden"
+              className="rounded-xl bg-background border border-border overflow-hidden"
             >
               <button
                 type="button"
@@ -47,7 +48,7 @@ export default function Curriculum({
                 className="flex min-h-16 w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-elevated text-primary font-bold text-sm">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-primary font-bold text-sm">
                     {String(module.id).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
@@ -55,7 +56,7 @@ export default function Curriculum({
                       {module.title}
                     </p>
                     <p className="mt-0.5 text-sm text-text-secondary">
-                      {module.lessons} тем · {module.description}
+                      {module.lessons} {plural(module.lessons, ["тема", "темы", "тем"])} · {module.description}
                     </p>
                   </div>
                 </div>

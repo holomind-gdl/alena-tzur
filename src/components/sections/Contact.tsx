@@ -1,22 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Check, Phone, Mail, AlertCircle } from "lucide-react";
+import { Send, Check, Mail, AlertCircle } from "lucide-react";
 import Section from "@/components/ui/Section";
-import { email as emailFallback, phone as phoneFallback } from "@/lib/data";
+import { email as emailFallback } from "@/lib/data";
 
 type RequestTopic = "course" | "other";
 
 export default function Contact({
   email = emailFallback,
-  phone = phoneFallback,
 }: {
   email?: string;
-  phone?: string;
 }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", phone: "" });
+  const [formData, setFormData] = useState({ name: "", email: "" });
   const [topic, setTopic] = useState<RequestTopic>("course");
   const [customMessage, setCustomMessage] = useState("");
 
@@ -49,7 +47,7 @@ export default function Contact({
       }
 
       setStatus("success");
-      setFormData({ name: "", email: "", phone: "" });
+      setFormData({ name: "", email: "" });
       setTopic("course");
       setCustomMessage("");
     } catch (err) {
@@ -60,7 +58,7 @@ export default function Contact({
 
   return (
     <Section id="contact">
-      <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
         {/* ── LEFT ── */}
         <div>
@@ -72,12 +70,27 @@ export default function Contact({
             Оставьте заявку — мы свяжемся в течение 2 рабочих дней. Бесплатная консультация по программе и условиям.
           </p>
 
+          {/* Steps */}
+          <ol className="mb-10 flex flex-col gap-5">
+            {[
+              { title: "Оставьте заявку", text: "Заполните форму — это займёт меньше минуты." },
+              { title: "Получите консультацию", text: "Ответим на вопросы о программе, тарифах и рассрочке." },
+              { title: "Начните обучение", text: "Выберите формат и получите доступ к материалам курса." },
+            ].map((step, i) => (
+              <li key={step.title} className="m-0 flex gap-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface text-sm font-semibold text-text-primary">
+                  {i + 1}
+                </span>
+                <div>
+                  <p className="font-semibold text-text-primary">{step.title}</p>
+                  <p className="mt-0.5 text-sm text-text-secondary">{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+
           {/* Contact info */}
           <div className="space-y-3 pt-8 border-t border-border">
-            <a href={`tel:${phone}`} className="flex items-center gap-3 text-sm text-text-secondary hover:text-text-primary transition-colors">
-              <Phone className="h-4 w-4 text-primary" />
-              {phone}
-            </a>
             <a href={`mailto:${email}`} className="flex items-center gap-3 text-sm text-text-secondary hover:text-text-primary transition-colors">
               <Mail className="h-4 w-4 text-primary" />
               {email}
@@ -134,17 +147,6 @@ export default function Contact({
                       autoComplete="email"
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-text-primary mb-2">Телефон</label>
-                  <input
-                    type="tel" id="phone" name="phone"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    placeholder="+972 50 123 4567"
-                    className="input-base"
-                  />
                 </div>
 
                 <fieldset>

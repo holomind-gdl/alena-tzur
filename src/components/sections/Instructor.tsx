@@ -42,11 +42,11 @@ export default function Instructor({
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
         {/* ── Course image ── */}
-        <div className="hidden lg:order-1 lg:block max-w-sm mx-auto w-full lg:mx-0">
+        <div className="hidden lg:order-1 lg:block w-full">
           <figure>
             <button
               type="button"
-              className="relative block aspect-4/3 w-full overflow-hidden rounded-3xl bg-surface cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="relative block aspect-6/5 w-full overflow-hidden rounded-3xl bg-surface cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               onClick={() => setIsImageOpen(true)}
               aria-label="Открыть фото преподавателя"
             >
@@ -59,17 +59,8 @@ export default function Instructor({
               />
             </button>
             <figcaption className="mt-3 text-xs text-text-secondary">
-              Фото преподавателя ·{" "}
-              <a
-                href="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Screenshot%202026-10-15%20at%2011.40.43-jZD4sh5bh0Se1u9w0Wr9U78tRQbP63.png"
-                target="_blank"
-                rel="noreferrer"
-                className="underline underline-offset-2"
-              >
-                Источник изображения
-              </a>
+              Фото преподавателя · {instructor.name}
             </figcaption>
-            
           </figure>
         </div>
 
@@ -80,7 +71,7 @@ export default function Instructor({
             {instructor.name}
           </h2>
 
-          <div className="lg:hidden max-w-sm mb-8">
+          <div className="lg:hidden mb-8">
             <figure>
               <div className="relative aspect-4/3 overflow-hidden rounded-3xl bg-surface">
                 <OptimizedImage
@@ -92,7 +83,7 @@ export default function Instructor({
                 />
               </div>
               <figcaption className="mt-3 text-xs text-text-secondary">
-                Фото преподавателя · Алёна Цур
+                Фото преподавателя · {instructor.name}
               </figcaption>
 
             </figure>
@@ -101,9 +92,9 @@ export default function Instructor({
           <p className="text-text-secondary mb-8 leading-relaxed text-lg">{instructor.bio}</p>
 
           {/* Stats grid */}
-          <div className="grid grid-cols-2 gap-4 mb-10">
+          <div className="grid grid-cols-2 gap-3 mb-10 sm:grid-cols-3 sm:gap-4">
             {instructor.stats.map((stat, i) => (
-              <div key={i} className="rounded-2xl bg-surface border border-border p-5">
+              <div key={i} className="rounded-2xl bg-surface border border-border p-5 last:odd:col-span-2 sm:last:odd:col-span-1">
                 <p className="font-serif text-3xl font-bold text-text-primary leading-none">{stat.value}</p>
                 <p className="text-sm text-text-secondary mt-2">{stat.label}</p>
               </div>

@@ -11,56 +11,37 @@ import {
   Footer,
 } from "@/components/sections";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
-import {
-  getCourse,
-  getFAQ,
-  getInstructor,
-  getModules,
-  getPricing,
-  getSiteSettings,
-} from "@/lib/sanity-fetch";
 
-export const revalidate = 60;
-
-export default async function Home() {
-  const [siteSettings, course, modules, instructor, pricing, faq] =
-    await Promise.all([
-      getSiteSettings(),
-      getCourse(),
-      getModules(),
-      getInstructor(),
-      getPricing(),
-      getFAQ(),
-    ]);
-
+// Контент страницы хранится в src/lib/data.ts — компоненты берут его по умолчанию.
+export default function Home() {
   return (
     <div id="top">
-      <Navbar navLinks={siteSettings.navLinks} />
+      <Navbar />
       <main id="main-content">
         <ErrorBoundary>
-          <Hero course={course} />
+          <Hero />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Modules modules={modules} />
+          <Modules />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Curriculum modules={modules} />
+          <Curriculum />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Instructor instructor={instructor} />
+          <Instructor />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Pricing pricing={pricing} />
+          <Pricing />
         </ErrorBoundary>
         <HotStone />
         <ErrorBoundary>
-          <FAQ faq={faq} />
+          <FAQ />
         </ErrorBoundary>
         <ErrorBoundary>
-          <Contact email={siteSettings.email} phone={siteSettings.phone} />
+          <Contact />
         </ErrorBoundary>
       </main>
-      <Footer siteSettings={siteSettings} />
+      <Footer />
     </div>
   );
 }

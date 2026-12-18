@@ -3,11 +3,6 @@ export interface Stat {
   label: string;
 }
 
-export interface ImageWithAlt {
-  url?: string;
-  alt?: string;
-}
-
 export interface Course {
   name: string;
   headline?: string;
@@ -24,7 +19,6 @@ export interface CourseModule {
   lessons: number;
   description: string;
   topics: string[];
-  image?: ImageWithAlt | null;
 }
 
 export interface Instructor {
@@ -33,7 +27,6 @@ export interface Instructor {
   bio: string;
   credentials: string[];
   stats: Stat[];
-  image?: ImageWithAlt | null;
 }
 
 export interface PricingPlan {
@@ -76,12 +69,4 @@ export interface FaqItem {
 export interface NavLink {
   href: string;
   label: string;
-}
-
-export interface SiteSettings {
-  brand: string;
-  email: string;
-  phone: string;
-  location: string;
-  navLinks: NavLink[];
 }

@@ -54,7 +54,7 @@ export default function AccessibilityWidget() {
   const reset = () => setSettings(DEFAULT_SETTINGS);
 
   return (
-    <div className="fixed bottom-5 left-5 z-50 sm:bottom-6 sm:left-6">
+    <div className="fixed bottom-4 left-4 z-50 sm:bottom-6 sm:left-6">
       {isOpen && (
         <div
           id="accessibility-panel"
@@ -136,7 +136,7 @@ export default function AccessibilityWidget() {
         aria-controls="accessibility-panel"
         aria-label="Открыть настройки доступности"
         onClick={() => setIsOpen((open) => !open)}
-        className="flex size-12 items-center justify-center rounded-full border border-border bg-primary text-white shadow-md transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+        className="flex size-11 items-center justify-center rounded-full border border-border bg-primary text-white shadow-md transition-transform hover:scale-105 sm:size-12 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         <Accessibility className="size-6" aria-hidden="true" />
       </button>

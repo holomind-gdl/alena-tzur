@@ -3,6 +3,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import { modules as modulesFallback } from "@/lib/data";
 import type { CourseModule } from "@/lib/types";
 import { ANIMATION } from "@/lib/constants";
+import { plural } from "@/lib/plural";
 
 const ACCENT_COLOR_CLASSES = [
   "bg-dusty-rose-300",
@@ -39,7 +40,7 @@ export default function Modules({
         {modules.map((mod, index) => (
           <div
             key={mod.id}
-            className="group relative rounded-2xl bg-background border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 overflow-hidden animate-fade-up"
+            className="group relative flex flex-col rounded-2xl bg-background border border-border hover:border-primary/40 hover:shadow-md transition-all duration-300 overflow-hidden animate-fade-up"
             style={{
               animationDelay: `${index * ANIMATION.MODULE_STAGGER_DELAY}s`,
             }}
@@ -47,7 +48,7 @@ export default function Modules({
             {/* Color accent bar */}
             <div className={`h-1 w-full ${ACCENT_COLOR_CLASSES[index]}`} />
 
-            <div className="p-6 lg:p-7">
+            <div className="flex flex-1 flex-col p-6 lg:p-7">
               {/* Number + lesson count */}
               <div className="flex items-center justify-between mb-5">
                 <span
@@ -56,7 +57,7 @@ export default function Modules({
                   {String(mod.id).padStart(2, "0")}
                 </span>
                 <span className="text-xs font-semibold text-text-secondary bg-surface border border-border px-3 py-1 rounded-full">
-                  {mod.lessons} уроков
+                  {mod.lessons} {plural(mod.lessons, ["урок", "урока", "уроков"])}
                 </span>
               </div>
 
@@ -69,7 +70,7 @@ export default function Modules({
 
               <a
                 href="#curriculum"
-                className="text-sm font-semibold text-primary hover:underline underline-offset-4 transition-colors"
+                className="mt-auto self-start text-sm font-semibold text-primary hover:underline underline-offset-4 transition-colors"
               >
                 Смотреть уроки →
               </a>

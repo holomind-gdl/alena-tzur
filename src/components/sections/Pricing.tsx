@@ -1,5 +1,6 @@
 "use client";
 
+import { ShieldCheck } from "lucide-react";
 import Section from "@/components/ui/Section";
 import SectionHeader from "@/components/ui/SectionHeader";
 import PriceCard from "@/components/ui/PriceCard";
@@ -43,8 +44,9 @@ export default function Pricing({
       </div>
 
       {/* Guarantee note */}
-      <p className="text-center text-sm text-text-secondary mt-8">
-        🛡️ 14 дней на возврат средств без вопросов · Рассрочка 0% на 3 и 6 месяцев
+      <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-text-secondary">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        14 дней на возврат средств без вопросов · Рассрочка 0% на 3 и 6 месяцев
       </p>
     </Section>
   );

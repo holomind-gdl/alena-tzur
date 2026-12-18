@@ -22,7 +22,7 @@ export default function HotStone({
 }) {
   return (
     <Section id="hot-stone" className="bg-surface/40">
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-background px-6 py-10 sm:px-10 lg:px-14 lg:py-16">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-background px-5 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-16">
         {/* Decorative glows — existing palette only */}
         <div
           aria-hidden="true"
@@ -49,7 +49,7 @@ export default function HotStone({
 
           {/* ── Title + intro ── */}
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+            <p className="mb-5 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-primary sm:px-4 sm:tracking-[0.18em]">
               <Flame className="h-3.5 w-3.5" aria-hidden="true" />
               {course.eyebrow}
             </p>
@@ -106,7 +106,7 @@ export default function HotStone({
           </div>
 
           {/* ── Program ── */}
-          <div className="min-w-0 lg:col-start-2 lg:row-start-2">
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-2">
             <div className="h-full rounded-2xl border border-border bg-surface p-6 lg:p-7">
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
                 На обучении вы
@@ -127,30 +127,30 @@ export default function HotStone({
               </ul>
             </div>
           </div>
-        </div>
 
-        {/* ── Price band ── */}
-        <div className="relative mx-auto mt-8 flex max-w-3xl flex-col items-center gap-6 rounded-2xl border border-primary/40 bg-surface p-6 text-center sm:flex-row sm:justify-between sm:p-7 sm:text-left lg:mt-10">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
-              {course.priceLabel}
-            </p>
-            <p className="mt-1 font-serif text-5xl font-bold text-text-primary">
-              {course.price}
-            </p>
-            <p className="mt-1 text-xs text-text-secondary">{course.note}</p>
+          {/* ── Price band: на десктопе под «Для кого», на мобильном после программы ── */}
+          <div className="min-w-0 flex flex-col items-center gap-6 rounded-2xl border border-primary/40 bg-surface p-6 text-center sm:flex-row sm:justify-between sm:p-7 sm:text-left lg:col-start-1 lg:row-start-3 lg:-mt-5 lg:self-start">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+                {course.priceLabel}
+              </p>
+              <p className="mt-1 font-serif text-5xl font-bold text-text-primary">
+                {course.price}
+              </p>
+              <p className="mt-1 text-xs text-text-secondary">{course.note}</p>
+            </div>
+
+            <a
+              href="#contact"
+              className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-text-primary px-8 py-3.5 text-sm font-bold text-background transition-colors hover:bg-secondary"
+            >
+              {course.cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
-
-          <a
-            href="#contact"
-            className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-text-primary transition-colors hover:bg-primary-hover"
-          >
-            {course.cta}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
 
-        <p className="relative mt-4 text-center text-xs leading-relaxed text-text-secondary">
+        <p className="relative mt-8 text-center text-xs leading-relaxed text-text-secondary lg:mt-10">
           {course.footer}
         </p>
       </div>

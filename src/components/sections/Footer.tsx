@@ -1,19 +1,12 @@
 import { Mail } from "lucide-react";
 import Logo from "@/components/ui/Logo";
-import { brand as brandFallback, email as emailFallback } from "@/lib/data";
-import type { SiteSettings } from "@/lib/types";
+import { brand, email } from "@/lib/data";
 
-export default function Footer({
-  siteSettings,
-}: {
-  siteSettings?: SiteSettings;
-}) {
-  const brand = siteSettings?.brand ?? brandFallback;
-  const email = siteSettings?.email ?? emailFallback;
+export default function Footer() {
   return (
     <footer className="bg-surface-elevated border-t border-border">
       <div className="mx-auto max-w-7xl px-6 lg:px-10 py-14 lg:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div className="grid grid-cols-2 gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="col-span-2 md:col-span-1">
             <div className="mb-4">
               <Logo />

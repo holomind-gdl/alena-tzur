@@ -46,16 +46,19 @@ export default function PriceCard({
       className={`relative flex flex-col overflow-hidden rounded-3xl p-6 lg:p-8 border transition-all duration-300 ${
         popular
           ? "bg-surface border-primary/50 shadow-xl shadow-primary/10"
-          : "bg-surface border-border hover:border-text-primary/30 hover:shadow-md"
+          : "bg-background border-border hover:border-text-primary/30 hover:shadow-md"
       } ${className}`}
     >
-      {popular && (
-        <div className="bg-text-primary text-background text-xs font-bold text-center py-2 tracking-widest uppercase">
-          ✦ Популярный выбор
-        </div>
-      )}
       <div className="flex flex-1 flex-col">
-        <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">{name}</p>
+        {/* Строка фиксированной высоты — цены во всех карточках на одном уровне */}
+        <div className="mb-1 flex min-h-7 items-center justify-between gap-3">
+          <p className="text-xs font-bold text-primary uppercase tracking-widest">{name}</p>
+          {popular && (
+            <span className="rounded-full bg-text-primary px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-background">
+              ✦ Популярный выбор
+            </span>
+          )}
+        </div>
         <p className="text-sm text-text-secondary mb-6">{description}</p>
         <div className="flex items-baseline gap-2 mb-8">
           <p className="font-serif text-5xl font-bold text-text-primary leading-none">{price}</p>
